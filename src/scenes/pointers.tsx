@@ -1,9 +1,11 @@
 import { parser } from "@lezer/json";
 import {
   Code,
+  fillRect,
   Layout,
   LezerHighlighter,
   makeScene2D,
+  Path,
   Rect,
   Txt,
   word,
@@ -12,7 +14,11 @@ import {
   all,
   chain,
   createRef,
+  createSignal,
+  easeInOutExpo,
   fadeTransition,
+  linear,
+  loop,
   Vector2,
   waitFor,
 } from "@motion-canvas/core";
@@ -295,10 +301,56 @@ based on the size of the type the pointer points to.
   );
 
   yield* pointerAirthmaticLineTextRef().read();
+  yield* waitFor(2);
   yield* all(
     pointerAirthmaticLineTextRef().position([0, 400], 1),
     pointerAirthmaticLineTextRef().opacity(0, 1)
   );
 
+  yield* all(
+    codeRef().opacity(0, 1),
+    prtVlaueRef().opacity(0, 1),
+    memArrRef().opacity(0, 1),
+    ptrTextRef().opacity(0, 1),
+    title().opacity(0, 1)
+  );
+
+  view.remove();
+
   // -----------------------------------------------------------------
+
+  const path = createRef<Path>();
+  const follower = createRef<Rect>();
+  const progress = createSignal(0);
+
+  view.add(
+    <Layout scale={4}>
+      <Path
+        ref={path}
+        lineWidth={2}
+        stroke={"lightgray"}
+        data={
+          "M -180 -21 C -180 -54.1371 -153.1371 -81 -120 -81 C -86.8629 -81 -60 -54.1371 -60 -21 C -60 12.1371 -33.1371 33 0 33 C 33.1371 33 48 3 48 -21 C 48 -45 30 -69 0 -69 C -30 -69 -48 -45 -48 -21 C -48 3 -33.1371 33 0 33 C 39 34.5 60 12 60 -21 C 60 -54.1371 86.8629 -81 120 -81 C 153.1371 -81 180 -54.1371 180 -21 C 180 12.1371 153.1371 39 120 39 L -120 39 C -153.1371 39 -180 12.1371 -180 -21 Z"
+        }
+      />
+      <Rect
+        size={15}
+        ref={follower}
+        radius={2}
+        fill={color.red}
+        position={() => path().getPointAtPercentage(progress()).position}
+        rotation={() => path().getPointAtPercentage(progress()).normal.degrees}
+      />
+    </Layout>
+  );
+
+  yield* loop(14, (i) =>
+    chain(
+      progress(1, 2, linear),
+      progress(0, 0),
+      i % 2 === 0
+        ? follower().fill(color.green, 0)
+        : follower().fill(color.yellow, 0)
+    )
+  );
 });

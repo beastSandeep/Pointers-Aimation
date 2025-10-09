@@ -14,12 +14,10 @@ import intro from "./scenes/intro?scene";
 import memoryMap from "./scenes/memoryMap?scene";
 import ram from "./scenes/ram?scene";
 import pointers from "./scenes/pointers?scene";
+// import rec from "./sounds/rec.wav";
 import "./global.css";
 
 export default makeProject({
-  scenes: [
-    // intro, ram,
-    memoryMap,
-    // pointers
-  ],
+  scenes: [intro, ram, memoryMap, pointers],
+  // audio: rec,
 });

@@ -47,7 +47,7 @@ export default makeScene2D(function* (view) {
       <MemoryArray
         side={100}
         ref={memoryArrRef}
-        count={20}
+        count={16}
         fillColor={color.black}
         opacity={0}
       />
@@ -235,7 +235,7 @@ export default makeScene2D(function* (view) {
 
   yield* all(
     memoryArrRef().side(80, 2),
-    memoryArrRef().position([-750, -300], 3)
+    memoryArrRef().position([-750, -300], 2)
   );
 
   yield* waitUntil("les's think");

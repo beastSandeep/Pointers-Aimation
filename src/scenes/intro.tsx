@@ -79,9 +79,9 @@ export default makeScene2D(function* (view) {
     </>
   );
 
-  yield* cImgRef().scale(2, 2, easeInExpo);
+  yield* cImgRef().scale(2, 2);
   yield* all(
-    cImgRef().position(view.size().scale(0.5).sub(100), 0.5, easeOutExpo),
+    cImgRef().position(view.size().scale(0.5).sub(100), 0.5),
     cImgRef().scale(1, 0.5, linear)
   );
 
