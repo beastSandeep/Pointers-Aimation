@@ -3,11 +3,11 @@
   "timeEvents": [
     {
       "name": "text",
-      "targetTime": 12.63257086051663
+      "targetTime": 8.671085329970012
     },
     {
       "name": "video",
-      "targetTime": 34.61865013804767
+      "targetTime": 15.801593867951212
     }
   ],
   "seed": 3796080036
